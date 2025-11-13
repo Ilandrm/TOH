@@ -1,0 +1,12 @@
+<div class="content menu">
+  <div class="d-flex justify-content-center" *ngIf="hasFavorite">
+    <ul *ngFor="let hero of heroes" >
+      <li>
+        <button class="btn btn-danger" (click)="details(hero.id)">
+         <img [ngSrc]="hero.image" width="50" height="50" alt="hero">
+          <span class="m-2">{{hero.name}}</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+  </div>

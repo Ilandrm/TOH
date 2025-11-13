@@ -1,0 +1,27 @@
+<div class="contentHero menu">
+  <h2 class="d-flex justify-content-center">Mes Armes</h2>
+  <div class="d-flex justify-content-center selectContainer">
+    <i class="bi bi-filter"></i>
+    <span>Filtre</span>
+  <select class="form-select m-2" [(ngModel)]="filter" (change)="activeFilter()">
+    <option value="attack">Attaque</option>
+    <option value="esquive">Esquive</option>
+    <option value="degat">Degat</option>
+    <option value="life">Vie</option>
+  </select>
+  </div>
+  <div class="d-flex ">
+
+    <ul class="">
+      <li *ngFor="let weapon of weapons">
+        <a id="{{weapon.ref}}" routerLink="/weapon/{{weapon.id}}">
+          <img *ngIf = "weapon.image !== ''" [ngSrc]="weapon.image" width="50" height="50" alt="weapon" >
+          <span class="name">{{weapon.name}}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="d-flex justify-content-center">
+    <a class="btn btn-outline-danger" routerLink="/weapon/new">Nouvelle arme</a>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+
+ul{
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  margin: auto;
+}
+ul:first-child{
+  padding: 0;
+}
+.content{
+  margin-top: 100px;
+}

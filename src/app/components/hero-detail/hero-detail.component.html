@@ -1,0 +1,105 @@
+<div class="d-flex">
+<div *ngIf="hero" class="contentDetails menu d-flex flex-column">
+  <h2 class="text-danger d-flex justify-content-center">{{hero.name | uppercase}}</h2>
+  <div>
+    <div>
+      <label>Nom: </label>
+      <div class="custom_input">
+        <input class="input"  [(ngModel)]="hero.name" type="text" placeholder="name">
+      </div>
+    </div>
+    <div class="d-flex">
+    <select [(ngModel)]="selectedWeaponId" (change)="setWeapon()" class="form-select ">
+      <option *ngFor="let weapon of weapons" [ngValue]="weapon.id" >
+        {{ weapon.name }}
+      </option>
+    </select>
+      <a  *ngIf="selectedWeaponInterface" routerLink="/weapon/{{selectedWeaponInterface.id}}">
+      <img  [ngSrc]="selectedWeaponInterface.image" class="selectedWeapon" width="50" height="50" alt="arme" (click)="goToWeapon">
+      </a>
+    </div>
+    <p class="text-danger" [ngClass]="{'invisible': noError}">Le hero doit avoir au moins 1 point dans chaque statistique !</p>
+    <div class="d-flex mb-2">
+      <label class="me-1">Point à repartir : </label>
+      <label class="text-danger">{{point}}</label>
+    </div>
+    <label>Attaque : </label>
+    <div class="progress">
+      <div class="progress-bar bg-info" role="progressbar" style="width:{{hero.attack}}%;">{{hero.attack}}</div>
+    </div>
+
+    <div class="d-flex mt-2 mb-1">
+      <button class="btn btn-danger" (click)="less('attack')">-</button>
+      <div class="custom_input controlInput">
+        <input class="input" [disabled]="point==0" [(ngModel)]="hero.attack" type="text" placeholder="name" (ngModelChange)="changeRepart()">
+         </div>
+      <button class="btn btn-danger" (click)="more('attack')">+</button>
+      <span *ngIf="selectedWeaponInterface" class="m-2"
+            [ngClass]="{'text-success':selectedWeaponInterface.attack>0,'text-danger':selectedWeaponInterface.attack<0}">+ ({{this.selectedWeaponInterface?.attack}})</span>
+
+    </div>
+
+    <label>Esquive : </label>
+    <div class="progress">
+      <div class="progress-bar bg-info" role="progressbar" style="width:{{hero.esquive}}%;">{{hero.esquive}}</div>
+    </div>
+    <div class="d-flex mt-2">
+      <button class="btn btn-danger" (click)="less('esquive')">-</button>
+      <div class="custom_input controlInput">
+        <input class="input"  [(ngModel)]="hero.esquive" type="text" placeholder="name" (ngModelChange)="changeRepart()">
+       </div>
+      <button class="btn btn-danger" (click)="more('esquive')">+</button>
+      <span *ngIf="selectedWeaponInterface" class="m-2"
+            [ngClass]="{'text-success':selectedWeaponInterface.esquive>0,'text-danger':selectedWeaponInterface.esquive<0}">+ ({{this.selectedWeaponInterface?.esquive}})</span>
+
+    </div>
+
+    <label>Degat : </label>
+    <div class="progress">
+      <div class="progress-bar bg-info" role="progressbar" style="width:{{hero.degat}}%;">{{hero.degat}}</div>
+    </div>
+    <div class="d-flex mt-2">
+      <button class="btn btn-danger" (click)="less('degat')">-</button>
+      <div class="custom_input controlInput">
+        <input class="input"  [(ngModel)]="hero.degat" type="text" placeholder="name" (ngModelChange)="changeRepart()">
+      </div>
+      <button class="btn btn-danger" (click)="more('degat')">+</button>
+      <span *ngIf="selectedWeaponInterface" class="m-2"
+            [ngClass]="{'text-success':selectedWeaponInterface.degat>0,'text-danger':selectedWeaponInterface.degat<0}">+ ({{this.selectedWeaponInterface?.degat}})</span>
+
+    </div>
+
+    <label>Vie : </label>
+    <div class="progress">
+      <div class="progress-bar bg-info" role="progressbar" style="width:{{hero.life}}%;">{{hero.life}}</div>
+    </div>
+    <div class="d-flex mt-2">
+      <button class="btn btn-danger" (click)="less('life')">-</button>
+      <div class="custom_input controlInput">
+        <input class="input"  [(ngModel)]="hero.life" type="text" placeholder="name" (ngModelChange)="changeRepart()">
+      </div>
+
+      <button class="btn btn-danger" (click)="more('life')">+</button>
+      <span *ngIf="selectedWeaponInterface" class="m-2"
+            [ngClass]="{'text-success':selectedWeaponInterface.life>0,'text-danger':selectedWeaponInterface.life<0}">+ ({{this.selectedWeaponInterface?.life}})</span>
+
+    </div>
+
+  </div>
+  <div class="d-flex justify-content-center mt-2">
+  <button class="btn btn-secondary btnBack me-2" (click)="save()">
+    Enregistrer
+  </button>
+  <button class="btn btn-secondary btnBack me-2" (click)="back()">
+    Retour
+  </button>
+    <button *ngIf="!creationMode" class="btn btn-secondary btnBack" (click)="delete()">
+      Supprimer
+    </button>
+  </div>
+</div>
+  <div class="hero-gallery menu d-flex">
+    <img *ngFor="let path of images" [ngSrc]="path" alt="weapon" width="200" height="200" class="hero-image" [ngClass]="{'selected':isSelected[path]}"
+         (click)="imageSelect(path)"/>
+  </div>
+</div>

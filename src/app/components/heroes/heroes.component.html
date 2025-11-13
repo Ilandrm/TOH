@@ -1,0 +1,28 @@
+<div class="contentHero menu">
+<h2 class="d-flex justify-content-center">Mes Heros</h2>
+  <div class="d-flex justify-content-center selectContainer">
+    <i class="bi bi-filter"></i>
+    <span>Filtre</span>
+    <select class="form-select m-2" [(ngModel)]="filter" (change)="activeFilter()">
+      <option value="attack">Attaque</option>
+      <option value="esquive">Esquive</option>
+      <option value="degat">Degat</option>
+      <option value="life">Vie</option>
+    </select>
+  </div>
+  <div class="d-flex justify-content-center">
+
+<ul class="heroes">
+  <li *ngFor="let hero of heroes">
+      <span class="btn btn-danger" (click)="addFav(hero)"><i [ngClass]="{'bi bi-star':!hero.isFav,'bi bi-star-fill':hero.isFav}"></i></span>
+    <a id="{{hero.ref}}" routerLink="/heroes/{{hero.id}}" class="m-3">
+      <img *ngIf = "hero.image !== ''" [ngSrc]="hero.image" width="50" height="50" alt="weapon" >
+      <span class="name m-2">{{hero.name}}</span>
+    </a>
+  </li>
+</ul>
+  </div>
+  <div class="d-flex justify-content-center">
+  <a class="btn btn-outline-danger" routerLink="/heroes/new">Nouveau hero </a>
+  </div>
+</div>
